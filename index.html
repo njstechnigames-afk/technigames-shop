@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NJ's TechniGames | Robotics & Consoles</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom font import for a tech aesthetic */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Orbitron:wght@400..900&display=swap');
+        
+        :root {
+            --primary-blue: #0ea5e9; /* Sky 500 */
+            --dark-bg: #030712; /* Gray 900+ */
+            --accent-cyan: #06b6d4; /* Cyan 500 */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: #e5e7eb; /* Light gray text */
+        }
+
+        .orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(6, 182, 212, 0.4), 0 4px 6px -4px rgba(6, 182, 212, 0.2);
+        }
+
+        /* Custom glow for interactive elements */
+        .btn-glow {
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.5), 0 0 20px rgba(6, 182, 212, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-gray-900/90 backdrop-blur-sm shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="orbitron text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-cyan-500">
+                NJ's TechniGames
+            </h1>
+            <div class="flex items-center space-x-6">
+                <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                    <a href="#robotics" class="hover:text-cyan-400 transition">Robotics</a>
+                    <a href="#consoles" class="hover:text-cyan-400 transition">Consoles</a>
+                    <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
+                </nav>
+                <button id="cartButton" class="relative p-2 rounded-full hover:bg-gray-700 transition">
+                    <i data-lucide="shopping-cart" class="w-6 h-6 text-cyan-400"></i>
+                    <span id="cartCount" class="absolute -top-1 -right-1 bg-red-600 text-xs text-white font-bold rounded-full h-5 w-5 flex items-center justify-center opacity-0 transition-opacity duration-300">
+                        0
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container mx-auto px-4 py-8 space-y-16">
+
+        <!-- Hero Section -->
+        <section class="text-center py-20 bg-gray-900 rounded-2xl shadow-2xl shadow-sky-900/30 border border-gray-800">
+            <h2 class="text-4xl sm:text-6xl lg:text-7xl orbitron font-bold mb-4 leading-tight">
+                <span class="text-white">Cool Technology. </span>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-cyan-400">Next level Creations.</span>
+            </h2>
+            <p class="text-lg md:text-xl text-gray-400 mb-8 max-w-3xl mx-auto">
+                Discover my really cool new consoles and robotics creatins which you can buy and test yourselfs. Thank you for supporting me.
+            </p>
+            <a href="#robotics" class="inline-block px-8 py-3 bg-cyan-600 text-white font-semibold rounded-lg shadow-lg hover:bg-cyan-500 transition duration-300 transform hover:scale-105 btn-glow">
+                Start Shopping Today
+            </a>
+        </section>
+
+        <!-- Notification Bar (for Cart Messages) -->
+        <div id="notificationBar" class="fixed bottom-4 right-4 bg-green-700 text-white px-6 py-3 rounded-xl shadow-2xl transition-all duration-500 transform translate-x-full z-50" role="alert">
+            <!-- Message will be inserted here -->
+        </div>
+
+        <!-- Robotics Kits Section -->
+        <section id="robotics" class="pt-8">
+            <h3 class="text-3xl md:text-4xl orbitron font-bold mb-10 border-b-2 border-cyan-500/50 pb-2">
+                <i data-lucide="cpu" class="inline-block mr-3 w-8 h-8 text-cyan-400"></i>
+                Robotics Kits
+            </h3>
+            <div id="roboticsProducts" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1: Cable -->
+                <div class="product-card bg-gray-800 p-6 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <img src="https://placehold.co/600x400/0f172a/06b6d4?text=Cable" alt="Cable" class="w-full h-48 object-cover rounded-lg mb-4 border border-gray-700">
+                        <h4 class="text-2xl font-semibold text-sky-400 mb-2">Cable</h4>
+                        <p class="text-gray-400 text-sm mb-4">A cable you can use to code or edit programs as well as power them up.</p>
+                    </div>
+                    <div class="flex justify-between items-center mt-4">
+                        <span class="text-xl font-bold text-white">£10.00</span>
+                        <button class="addToCartBtn px-4 py-2 bg-cyan-600 rounded-full text-white text-sm font-medium hover:bg-cyan-500 transition transform hover:scale-105" data-name="Cable" data-price="10.00">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2: Mecha-Spider Walker (Renamed to 'Robotics Kit') -->
+                <div class="product-card bg-gray-800 p-6 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <img src="https://placehold.co/600x400/0f172a/06b6d4?text=Robotics+Kit" alt="Robotics Kit" class="w-full h-48 object-cover rounded-lg mb-4 border border-gray-700">
+                        <h4 class="text-2xl font-semibold text-sky-400 mb-2">Robotics kit</h4>
+                        <p class="text-gray-400 text-sm mb-4">A whole robotics kit which you can use to make your own creations.</p>
+                    </div>
+                    <div class="flex justify-between items-center mt-4">
+                        <span class="text-xl font-bold text-white">£150.50</span>
+                        <button class="addToCartBtn px-4 py-2 bg-cyan-600 rounded-full text-white text-sm font-medium hover:bg-cyan-500 transition transform hover:scale-105" data-name="Robotics Kit" data-price="150.50">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3: HydroBot Submersible (Renamed to 'Humidity Checker') -->
+                <div class="product-card bg-gray-800 p-6 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <img src="https://placehold.co/600x400/0f172a/06b6d4?text=Humidity Checker" alt="Humidity Checker" class="w-full h-48 object-cover rounded-lg mb-4 border border-gray-700">
+                        <h4 class="text-2xl font-semibold text-sky-400 mb-2">Humidity Checker</h4>
+                        <p class="text-gray-400 text-sm mb-4">This is a machine which can check the Humidity in the room and help you stabilise it.</p>
+                    </div>
+                    <div class="flex justify-between items-center mt-4">
+                        <span class="text-xl font-bold text-white">£80.00</span>
+                        <button class="addToCartBtn px-4 py-2 bg-cyan-600 rounded-full text-white text-sm font-medium hover:bg-cyan-500 transition transform hover:scale-105" data-name="Humidity Checker" data-price="80.00">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Gaming Consoles Section -->
+        <section id="consoles" class="pt-8">
+            <h3 class="text-3xl md:text-4xl orbitron font-bold mb-10 border-b-2 border-sky-500/50 pb-2">
+                <i data-lucide="gamepad-2" class="inline-block mr-3 w-8 h-8 text-sky-400"></i>
+                Gaming Consoles
+            </h3>
+            <div id="consoleProducts" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 4: Nova System X (Renamed to 'Jumpanator®') -->
+                <div class="product-card bg-gray-800 p-6 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <img src="https://placehold.co/600x400/0f172a/0ea5e9?text=Jumpanator®" alt="Jumpanator®" class="w-full h-48 object-cover rounded-lg mb-4 border border-gray-700">
+                        <h4 class="text-2xl font-semibold text-cyan-400 mb-2">Jumpanator®</h4>
+                        <p class="text-gray-400 text-sm mb-4">This is my first ever gaming console I have made, it only plays one game and is pretty simple.</p>
+                    </div>
+                    <div class="flex justify-between items-center mt-4">
+                        <span class="text-xl font-bold text-white">£110.99</span>
+                        <button class="addToCartBtn px-4 py-2 bg-sky-600 rounded-full text-white text-sm font-medium hover:bg-sky-500 transition transform hover:scale-105" data-name="Jumpanator®" data-price="110.99">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 5: Horizon Play (Renamed to 'Dino Tamagotchi') -->
+                <div class="product-card bg-gray-800 p-6 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <img src="https://placehold.co/600x400/0f172a/0ea5e9?text=Dino+Tamagotchi" alt="Dino Tamagotchi" class="w-full h-48 object-cover rounded-lg mb-4 border border-gray-700">
+                        <h4 class="text-2xl font-semibold text-cyan-400 mb-2">Dino Tamagotchi</h4>
+                        <p class="text-gray-400 text-sm mb-4">This is an interactive Dino virtual pet where you can do basic actions and looks cool in terms of aesthetic look and graphic.</p>
+                    </div>
+                    <div class="flex justify-between items-center mt-4">
+                        <span class="text-xl font-bold text-white">£40.00</span>
+                        <button class="addToCartBtn px-4 py-2 bg-sky-600 rounded-full text-white text-sm font-medium hover:bg-sky-500 transition transform hover:scale-105" data-name="Dino Tamagotchi" data-price="40.00">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-950 mt-16 py-8 border-t border-gray-800">
+        <div class="container mx-auto px-4 text-center">
+            <p class="orbitron text-lg font-bold text-cyan-500 mb-4">NJ's TechniGames</p>
+            <div class="flex justify-center space-x-6 text-gray-400 text-sm mb-4">
+                <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition">Terms of Service</a>
+                <a href="#" class="hover:text-white transition">Support</a>
+            </div>
+            <p class="text-xs text-gray-600">© 2025 NJ's TechniGames. All rights reserved. Technology & Entertainment Hub.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Simple Shopping Cart Logic
+        const cart = [];
+        const cartCountElement = document.getElementById('cartCount');
+        const notificationBar = document.getElementById('notificationBar');
+        const cartButton = document.getElementById('cartButton');
+
+        function updateCartDisplay() {
+            const count = cart.length;
+            cartCountElement.textContent = count;
+            cartCountElement.classList.toggle('opacity-0', count === 0);
+            cartCountElement.classList.toggle('opacity-100', count > 0);
+        }
+
+        function showNotification(message) {
+            notificationBar.textContent = message;
+            notificationBar.classList.remove('translate-x-full');
+            
+            setTimeout(() => {
+                notificationBar.classList.add('translate-x-full');
+            }, 3000); // Hide after 3 seconds
+        }
+
+        function handleAddToCart(event) {
+            const button = event.target;
+            const productName = button.getAttribute('data-name');
+            // NOTE: data-price is kept as a number for correct calculation
+            const productPrice = parseFloat(button.getAttribute('data-price')); 
+
+            if (productName && productPrice) {
+                const item = {
+                    name: productName,
+                    price: productPrice,
+                    id: Date.now() // Simple unique ID
+                };
+                cart.push(item);
+                updateCartDisplay();
+                showNotification(`Added ${productName} to cart!`);
+                
+                // Add a small animation effect to the button
+                button.classList.add('animate-pulse', 'bg-cyan-400');
+                setTimeout(() => {
+                    button.classList.remove('animate-pulse', 'bg-cyan-400');
+                }, 500);
+            }
+        }
+
+        // Attach event listeners to all 'Add to Cart' buttons
+        document.querySelectorAll('.addToCartBtn').forEach(button => {
+            button.addEventListener('click', handleAddToCart);
+        });
+        
+        // Simple Modal/Message Box Handler for Cart View (instead of alert)
+        cartButton.addEventListener('click', () => {
+            let total = 0;
+            const cartList = cart.map(item => {
+                total += item.price;
+                // Updated to show £ symbol
+                return `- ${item.name} (£${item.price.toFixed(2)})`; 
+            }).join('\n');
+
+            const message = cart.length === 0 
+                ? "Your cart is currently empty. Start shopping now!"
+                : `🛒 Your Cart Items:\n\n${cartList}\n\nTotal: £${total.toFixed(2)}\n\n(Note: This is a static preview. Checkout functionality is not implemented.)`; // Updated to show £ symbol
+
+            // Simple custom modal display (since alerts are not allowed)
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+                background: rgba(0, 0, 0, 0.8); display: flex; justify-content: center; 
+                align-items: center; z-index: 100;
+            `;
+            modal.innerHTML = `
+                <div class="bg-gray-900 p-8 rounded-xl shadow-2xl max-w-sm w-full border-2 border-cyan-500 transform scale-100 transition-transform duration-300">
+                    <pre class="whitespace-pre-wrap text-left text-gray-200 mb-6 font-mono">${message}</pre>
+                    <button id="closeModal" class="w-full py-2 bg-sky-600 rounded-lg text-white font-semibold hover:bg-sky-500 transition">
+                        Close
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            document.getElementById('closeModal').addEventListener('click', () => {
+                modal.remove();
+            });
+
+            // Allow clicking outside the modal to close it
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+        });
+        
+        // Initial setup
+        updateCartDisplay();
+    </script>
+</body>
+</html>
